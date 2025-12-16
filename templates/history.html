@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction History</title>
+</head>
+<body>
+    <h1>Past Predictions</h1>
+    <table border="1">
+        <tr>
+            <th>Symptoms</th>
+            <th>Predicted Disease</th>
+        </tr>
+        {% for entry in history %}
+        <tr>
+            <td>{{ entry[0] }}</td>
+            <td>{{ entry[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">Back to Home</a>
+</body>
+</html>

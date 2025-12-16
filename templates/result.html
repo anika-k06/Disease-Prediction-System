@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diagnosis Results</title>
+</head>
+<body>
+    <h1>Your Diagnosis</h1>
+    <ul>
+        {% for disease, probability in diseases %}
+            <li><strong>{{ disease }}</strong> - {{ probability }}% chance</li>
+        {% endfor %}
+    </ul>
+    <h2>Health Advice</h2>
+    <p>{{ suggestions }}</p>
+    <a href="/">Check again</a>
+</body>
+</html>

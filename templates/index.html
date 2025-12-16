@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Prediction</title>
+</head>
+<body>
+    <h1>Enter Your Symptoms</h1>
+    <form action="/" method="post">
+        {% for symptom in symptoms %}
+            <input type="checkbox" name="symptoms" value="{{ symptom }}"> {{ symptom }} <br>
+        {% endfor %}
+        <button type="submit">Predict</button>
+    </form>
+    <a href="/history">View History</a>
+</body>
+</html>
