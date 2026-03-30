@@ -1,16 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Disease Prediction</title>
+    <title>Health Assistant - Symptom Checker</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2e7d32;
+        }
+        form {
+            display: inline-block;
+            text-align: left;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        button {
+            background-color: #2e7d32;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        button:hover {
+            background-color: #1b5e20;
+        }
+        #loading {
+            display: none;
+            font-size: 18px;
+            color: #2e7d32;
+            margin-top: 10px;
+        }
+    </style>
+    <script>
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+        }
+    </script>
 </head>
 <body>
-    <h1>Enter Your Symptoms</h1>
-    <form action="/" method="post">
+    <h1>AI Health Assistant</h1>
+    <p>Select your symptoms:</p>
+    <form action="/predict" method="post" onsubmit="showLoading()">
         {% for symptom in symptoms %}
-            <input type="checkbox" name="symptoms" value="{{ symptom }}"> {{ symptom }} <br>
+            <label>
+                <input type="checkbox" name="symptoms" value="{{ symptom }}"> {{ symptom }}
+            </label>
         {% endfor %}
+        <br><br>
         <button type="submit">Predict</button>
     </form>
-    <a href="/history">View History</a>
+    <br><br>
+    <a href="/history">📜 View Prediction History</a>
+    <div id="loading">🔍 Analyzing symptoms... Please wait!</div>
 </body>
 </html>
